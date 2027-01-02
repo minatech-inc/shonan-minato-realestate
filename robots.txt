@@ -1,7 +1,6 @@
 # Shonan Minato REAL ESTATE / MinaTech株式会社
 User-agent: *
 Allow: /
-Disallow: /reins-analyzer/
 Disallow: /data/
 
 # AI検索エンジンのクローラーを明示的に許可（AI回答での引用・推薦対象にする）

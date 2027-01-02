@@ -67,7 +67,7 @@
     <!-- Peak annotation -->
     <g transform="translate(77, -10)">
       <path d="M 0 0 L 0 -20 L 70 -20" stroke="#fbbf24" stroke-width="1.5" fill="none"/>
-      <text x="80" y="-15" font-family="'Noto Sans JP', sans-serif" fill="#fbbf24" font-size="13" font-weight="700">繁忙期 +4.2%</text>
+      <text x="80" y="-15" font-family="'Noto Sans JP', sans-serif" fill="#fbbf24" font-size="13" font-weight="700">繁忙期</text>
     </g>
   </g>
 
@@ -96,7 +96,7 @@
 
   <!-- Title -->
   <g font-family="'Noto Sans JP', sans-serif" fill="#fff">
-    <text x="60" y="80" font-size="13" letter-spacing="0.18em" opacity="0.75" font-weight="500">SELL TIMING · AI ANALYSIS</text>
+    <text x="60" y="80" font-size="13" letter-spacing="0.18em" opacity="0.75" font-weight="500">SELL TIMING</text>
     <text x="60" y="118" font-size="26" font-weight="700">藤沢市の高値売却タイミング</text>
   </g>
 </svg>

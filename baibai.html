@@ -4,25 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>物件購入ヒアリング｜Shonan Minato Real Estate</title>
+<title>購入のご相談（物件購入ヒアリングシート）| Shonan Minato REAL ESTATE</title>
+<meta name="description" content="藤沢・茅ヶ崎・鎌倉など湘南エリアでマンション・戸建・土地の購入をご検討の方へ。ご希望の条件を入力いただければ、条件に合う物件を個別にご提案します。入力は途中保存できます。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://realestate.minatech1210.com/baibai.html">
+<meta property="og:title" content="購入のご相談（物件購入ヒアリングシート）| Shonan Minato REAL ESTATE">
+<meta property="og:description" content="藤沢・茅ヶ崎・鎌倉など湘南エリアでマンション・戸建・土地の購入をご検討の方へ。ご希望の条件を入力いただければ、条件に合う物件を個別にご提案します。入力は途中保存できます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://realestate.minatech1210.com/baibai.html">
+<meta property="og:image" content="https://realestate.minatech1210.com/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme:light;
-    --ink:#2F4459; --navy:#33536F; --blue:#3E6E96; --blue-d:#335C80;
-    --teal:#3B7C8B; --teal-soft:#E7F0F2;
-    --page:#F1F4F8; --card:#FFFFFF; --line:#DDE4EC; --label:#566678; --muted:#74838F; --req:#B0613F;
+    --ink:#1a1815; --navy:#0a2540; --blue:#0a2540; --blue-d:#1a3556;
+    --teal:#a8895a; --teal-soft:#f6f3ec;
+    --page:#f6f3ec; --card:#FFFFFF; --line:#e8e6df; --label:#4a4741; --muted:#8b8780; --req:#B0613F;
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
-  html,body{margin:0; background:#F1F4F8;}
+  html,body{margin:0; background:#f6f3ec;}
   body{background:var(--page); color:var(--ink);
     font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;
     line-height:1.6; -webkit-font-smoothing:antialiased; padding-bottom:96px;}
   .serif{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}
-  .bar{position:sticky; top:0; z-index:20; background:#FFFFFF; border-top:3px solid var(--teal); border-bottom:1px solid #E1E8EF; box-shadow:0 1px 6px rgba(47,68,89,.05);}
+  .bar{position:sticky; top:0; z-index:20; background:#FFFFFF; border-top:3px solid var(--teal); border-bottom:1px solid #e8e6df; box-shadow:0 1px 6px rgba(47,68,89,.05);}
   .bar-in{max-width:660px; margin:0 auto; padding:12px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px;}
   .bar img{height:38px; width:auto; display:block}
-  .pill{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--teal); background:#fff; border:1px solid #CADBDE; padding:6px 11px; border-radius:999px; white-space:nowrap;}
+  .pill{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:var(--teal); background:#fff; border:1px solid #e0d6c2; padding:6px 11px; border-radius:999px; white-space:nowrap;}
   .pill .dot{width:7px; height:7px; border-radius:50%; background:var(--teal);}
   .pill.saving .dot{background:#C9A227; animation:blink 1s infinite}
   .pill.error{color:#A8472B; background:#F8ECE8; border-color:#EAD3CC}
@@ -33,35 +46,35 @@
   .hero h1{margin:0 0 10px; font-size:25px; font-weight:600; color:var(--navy); letter-spacing:.01em;}
   .hero p{margin:0; color:var(--label); font-size:14px; max-width:46ch;}
   .hero .horizon{height:1px; background:linear-gradient(90deg,var(--navy),transparent); margin:16px 0 0; width:120px;}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 18px 6px; margin:0 0 14px; box-shadow:0 1px 2px rgba(17,37,61,.04);}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:4px; padding:18px 18px 6px; margin:0 0 14px; box-shadow:0 1px 2px rgba(17,37,61,.04);}
   .card-h{display:flex; align-items:baseline; justify-content:space-between; gap:10px;}
   .card-h h2{margin:0; font-size:16.5px; font-weight:600; color:var(--navy); font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}
   .tag{font-size:11px; padding:3px 9px; border-radius:999px; white-space:nowrap;}
-  .tag-req{color:#fff; background:#2E6E7D;}
-  .tag-opt{color:#6B7B8C; background:#EEF2F6; border:1px solid #DDE4EC;}
+  .tag-req{color:#fff; background:#8a6f43;}
+  .tag-opt{color:#6B7B8C; background:#f4f3ef; border:1px solid #e8e6df;}
   .rule{height:1px; background:var(--line); margin:11px 0 16px;}
   .field{margin:0 0 16px;}
   .lab{font-size:13.5px; color:var(--label); font-weight:600; margin:0 0 7px;}
-  .req{display:inline-block; font-size:10.5px; color:#fff; background:#2E6E7D; border-radius:5px; padding:1px 8px; margin-left:6px; font-weight:700; letter-spacing:.04em; vertical-align:1px;}
+  .req{display:inline-block; font-size:10.5px; color:#fff; background:#8a6f43; border-radius:5px; padding:1px 8px; margin-left:6px; font-weight:700; letter-spacing:.04em; vertical-align:1px;}
   .hint{font-size:12px; color:var(--muted); margin:-3px 0 8px;}
-  .ctrl{width:100%; font:inherit; font-size:15px; color:var(--ink); background:#fff; border:1px solid #CDD6E0; border-radius:10px; padding:11px 12px; transition:border-color .15s, box-shadow .15s;}
+  .ctrl{width:100%; font:inherit; font-size:15px; color:var(--ink); background:#fff; border:1px solid #d1cec5; border-radius:3px; padding:11px 12px; transition:border-color .15s, box-shadow .15s;}
   .ctrl:focus{outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(47,110,125,.14);}
   .ctrl.invalid{border-color:#C2553D; box-shadow:0 0 0 3px rgba(194,85,61,.14);}
   .area{resize:vertical; min-height:48px;}
   select.ctrl{appearance:none; background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="%2343526A" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>'); background-repeat:no-repeat; background-position:right 14px center; padding-right:34px;}
   .chips{display:flex; flex-wrap:wrap; gap:8px;}
-  .chip{position:relative; display:inline-flex; align-items:center; gap:7px; cursor:pointer; border:1px solid #CDD6E0; background:#fff; border-radius:10px; padding:9px 13px; font-size:14px; color:var(--ink); user-select:none;}
+  .chip{position:relative; display:inline-flex; align-items:center; gap:7px; cursor:pointer; border:1px solid #d1cec5; background:#fff; border-radius:3px; padding:9px 13px; font-size:14px; color:var(--ink); user-select:none;}
   .chip input{position:absolute; opacity:0; pointer-events:none;}
   .chip:has(input:checked){border-color:var(--teal); background:var(--teal-soft); color:var(--navy); font-weight:600;}
   .pref-row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); flex-wrap:wrap;}
   .pref-row:last-child{border-bottom:none;}
   .pref-name{font-size:14px;}
-  .seg{display:inline-flex; border:1px solid #CDD6E0; border-radius:9px; overflow:hidden;}
+  .seg{display:inline-flex; border:1px solid #d1cec5; border-radius:3px; overflow:hidden;}
   .seg label{position:relative; padding:7px 11px; font-size:12.5px; cursor:pointer; background:#fff; border-left:1px solid var(--line); color:var(--label); user-select:none;}
   .seg label:first-child{border-left:none;}
   .seg input{position:absolute; opacity:0; pointer-events:none;}
   .seg label:has(input:checked){background:var(--teal-soft); color:var(--navy); font-weight:600;}
-  .consent{display:flex; gap:11px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; margin:6px 0 18px; font-size:13px; color:var(--label);}
+  .consent{display:flex; gap:11px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:4px; padding:14px; margin:6px 0 18px; font-size:13px; color:var(--label);}
   .consent.invalid{border-color:#C2553D;}
   .consent input{margin-top:3px; width:18px; height:18px; accent-color:var(--teal); flex:none;}
   .consent a{color:var(--teal);}
@@ -71,32 +84,48 @@
   .btn-primary{flex:1; background:var(--blue); color:#fff;}
   .btn-primary:active{background:var(--blue-d)}
   .btn-primary:disabled{opacity:.6; cursor:default}
-  .btn-ghost{background:#fff; color:var(--navy); border-color:#CDD6E0; flex:0 0 auto; padding:13px 16px;}
+  .btn-ghost{background:#fff; color:var(--navy); border-color:#d1cec5; flex:0 0 auto; padding:13px 16px;}
   .foot{text-align:center; color:var(--muted); font-size:11.5px; padding:6px 0 4px;}
-  .toast{position:fixed; left:50%; bottom:84px; transform:translateX(-50%) translateY(10px); opacity:0; background:var(--ink); color:#fff; font-size:13px; padding:10px 16px; border-radius:10px; transition:.25s; pointer-events:none; z-index:40; max-width:90%; text-align:center;}
+  .toast{position:fixed; left:50%; bottom:84px; transform:translateX(-50%) translateY(10px); opacity:0; background:var(--ink); color:#fff; font-size:13px; padding:10px 16px; border-radius:3px; transition:.25s; pointer-events:none; z-index:40; max-width:90%; text-align:center;}
   .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
   .thanks{min-height:70vh; display:flex; align-items:center; justify-content:center; padding:40px 18px;}
   .thanks-card{max-width:440px; text-align:center;}
-  .check{width:64px; height:64px; border-radius:50%; background:var(--teal-soft); color:var(--teal); border:1px solid #CFE0E3; display:flex; align-items:center; justify-content:center; font-size:30px; margin:0 auto 18px;}
+  .check{width:64px; height:64px; border-radius:50%; background:var(--teal-soft); color:var(--teal); border:1px solid #e0d6c2; display:flex; align-items:center; justify-content:center; font-size:30px; margin:0 auto 18px;}
   .thanks-card h2{font-size:23px; color:var(--navy); margin:0 0 10px;}
   .thanks-card p{color:var(--label); font-size:14.5px; margin:0 0 8px;}
   .thanks-no{color:var(--teal); font-weight:600;}
   .thanks-card .btn{margin-top:22px; display:inline-block; min-width:200px;}
   @media print{.bar,.actions,.toast{display:none!important} body{background:#fff;padding:0} .card{break-inside:avoid; box-shadow:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+
+  /* ---- サイト共通の見た目に合わせる（2027-01） ---- */
+  .bar{border-top:none; background:#0a2540; border-bottom:none; box-shadow:0 1px 8px rgba(10,37,64,.18);}
+  .bar a.bar-logo{display:flex; align-items:center;}
+  .bar img{filter:brightness(0) invert(1);}
+  .site-links{background:#fff; border-bottom:1px solid #e8e6df;}
+  .site-links-in{max-width:660px; margin:0 auto; padding:0 12px; display:flex; gap:2px; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  .site-links a{flex:0 0 auto; padding:13px 10px; font-size:13px; color:#0a2540; text-decoration:none; white-space:nowrap; letter-spacing:.04em;}
+  .site-links a:hover{color:#a8895a;}
+  .site-links a.cur{font-weight:700; box-shadow:inset 0 -2px 0 #c9a96e;}
+  .site-foot{max-width:660px; margin:28px auto 0; padding:18px 18px 8px; border-top:1px solid #e8e6df; font-size:12.5px; color:#8b8780; text-align:center; line-height:2.1;}
+  .site-foot a{color:#4a4741; text-decoration:none; margin:0 8px; display:inline-block; padding:4px 0;}
+  .hero h1{font-size:23px; letter-spacing:.02em !important;}
+  h1.serif, h2, .serif{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",YuMincho,serif; font-weight:500; letter-spacing:.06em;}
 </style>
 </head>
 <body>
   <div class="bar">
     <div class="bar-in">
-      <img src="logo.svg" alt="Shonan Minato Real Estate">
+      <a href="/" class="bar-logo" aria-label="トップページへ"><img src="/logo.svg" alt="Shonan Minato REAL ESTATE"></a>
       <span class="pill" id="pill"><span class="dot"></span><span id="pill-t">下書き自動保存</span></span>
     </div>
   </div>
 
+  <nav class="site-links" aria-label="サイト内メニュー"><div class="site-links-in"><a href="/">トップ</a><a href="/oheya.html">賃貸のご相談</a><a href="/baibai.html" class="cur" aria-current="page">購入のご相談</a><a href="/sell.html">売却査定</a><a href="/properties.html">ご紹介の流れ</a><a href="/about.html">会社概要</a><a href="/contact.html">お問い合わせ</a></div></nav>
+
   <div class="wrap" id="wrap">
     <div class="hero" id="hero">
-      <p class="eyebrow">Purchase Hearing</p>
+      <p class="eyebrow">購入のご相談</p>
       <h1 class="serif">物件購入 ヒアリングシート</h1>
       <p>ご希望の購入条件をお聞かせください。入力内容はこの端末に自動保存され、戻る・再読み込みをしても消えません。途中で閉じても、後から続きを入力できます。</p>
       <div class="horizon"></div>
@@ -109,7 +138,12 @@
         <span>個人情報の取り扱いに同意します。入力情報は物件のご紹介・ご連絡および売買契約手続きのみに利用し、<a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に基づき管理します。</span>
       </label>
     </form>
-    <p class="foot" id="foot">Shonan Minato Real Estate（MinaTech株式会社）／ 神奈川県知事（1）第32624号</p>
+    <div id="foot">
+  <div class="site-foot">
+    <a href="/">トップ</a><a href="/about.html">会社概要</a><a href="/faq.html">よくある質問</a><a href="/privacy.html">プライバシーポリシー</a><a href="/contact.html">お問い合わせ</a><br>
+    Shonan Minato REAL ESTATE（MinaTech株式会社）／ 神奈川県知事（1）第32624号
+  </div>
+    </div>
   </div>
 
   <div class="thanks" id="thanks" hidden>

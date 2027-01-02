@@ -191,17 +191,17 @@ section {
 
 .nav-main {
     display: flex;
-    gap: 2.5rem;
+    gap: 1.9rem;
     align-items: center;
 }
 
 .nav-main a {
     font-family: var(--font-sans);
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-weight: 500;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.08em;
     color: var(--white);
-    text-transform: uppercase;
+    white-space: nowrap;
     transition: color 0.25s;
     position: relative;
 }
@@ -1276,14 +1276,74 @@ section {
         display: flex;
         position: fixed;
         top: 0; right: 0;
-        width: 80%; height: 100vh;
+        width: 84%; max-width: 340px;
+        height: 100vh; height: 100dvh;
         background: var(--navy);
         flex-direction: column;
-        padding: 6rem 2rem 2rem;
-        gap: 1.5rem;
-        align-items: flex-start;
+        padding: 5.5rem 1.75rem 2.5rem;
+        gap: 0;
+        align-items: stretch;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        z-index: 1000;
+        box-shadow: -12px 0 40px rgba(0, 0, 0, 0.35);
     }
-    .nav-main.open a { color: var(--white); font-size: 1rem; }
+    .site-header .nav-main.open > a,
+    .site-header.scrolled .nav-main.open > a {
+        color: var(--white);
+        font-size: 1.02rem;
+        letter-spacing: 0.08em;
+        padding: 0.95rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .nav-main.open > a::after { display: none; }
+    /* スマホでは「ご相談」の4項目を最初から開いて見せる */
+    .nav-main.open .nav-dropdown { margin-top: 1.25rem; }
+    .nav-main.open .nav-dropdown-toggle {
+        display: block;
+        background: none;
+        color: var(--gold-light) !important;
+        padding: 0 0 0.5rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.15em;
+        pointer-events: none;
+    }
+    .nav-main.open .nav-caret { display: none; }
+    .nav-main.open .nav-dropdown-menu {
+        display: block;
+        background: transparent;
+        margin-top: 0;
+    }
+    .nav-main.open .nav-dropdown-menu a {
+        background: rgba(255, 255, 255, 0.08) !important;
+        border-radius: 4px !important;
+        margin-bottom: 8px;
+        padding: 14px 16px !important;
+    }
+    .nav-main.open .nav-dd-title { color: var(--white); font-size: 0.98rem; }
+    .nav-main.open .nav-dd-desc { color: rgba(255, 255, 255, 0.7); }
+    /* 開いている間は ☰ を × に変え、パネルの上に出す */
+    .menu-toggle { position: relative; z-index: 1001; min-width: 44px; min-height: 44px; }
+    .menu-toggle.open span { background: var(--white) !important; }
+    .menu-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    body.menu-open { overflow: hidden; }
+    body.menu-open::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 20, 40, 0.55);
+        z-index: 90;
+    }
+    body.menu-open .smr-fab, body.menu-open .smr-fab-menu { display: none !important; }
+    /* トップの最初の画面 */
+    .hero { height: auto; min-height: 100vh; min-height: 100svh; padding: 6.5rem 0 3.5rem; }
+    .hero-title { letter-spacing: 0.08em; font-size: 1.65rem; }
+    .hero-copy { font-size: 0.9rem; letter-spacing: 0.02em; margin-bottom: 2rem; }
+    .scroll-hint { display: none; }
+    /* フッターなどの小さいリンクを押しやすく */
+    .site-footer a { display: inline-block; padding: 0.45rem 0; }
     .properties-grid { grid-template-columns: 1fr; }
     .axes-grid { grid-template-columns: 1fr; }
     .market-grid { grid-template-columns: 1fr 1fr; }
@@ -1861,3 +1921,15 @@ section {
     .coming-soon { padding: 3rem 1.4rem 3.5rem; }
     .coming-soon-title { font-size: 1.25rem; }
 }
+
+/* 3列カード（スマホでは1列） */
+.axes-grid.axes-grid-3 { grid-template-columns: repeat(3, 1fr); max-width: 900px; margin-left: auto; margin-right: auto; }
+@media (max-width: 720px) {
+    .axes-grid.axes-grid-3 { grid-template-columns: 1fr; }
+}
+
+/* スマホだけで効く改行 */
+.sp-only { display: none; }
+@media (max-width: 720px) { .sp-only { display: inline; } }
+/* メニューを開いている間はヘッダーのぼかしを切る（固定パネルの位置がずれるのを防ぐ） */
+body.menu-open .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; }

@@ -3,7 +3,6 @@
  * - Shared header/footer injection
  * - Hero slideshow
  * - Scroll-based header style
- * - Property rendering from JSON
  * - Mobile menu toggle
  */
 
@@ -33,48 +32,68 @@
         if (!el) return;
         el.innerHTML = `
             <div class="header-inner">
-                <a href="./" class="header-logo">
+                <a href="/" class="header-logo">
                     <img src="/logo.svg" alt="Shonan Minato REAL ESTATE">
                 </a>
                 <nav class="nav-main" id="nav-main">
-                    <a href="properties.html">Properties</a>
-                    <a href="area/fujisawa.html">Area</a>
-                    <a href="market.html">Market</a>
-                    <a href="loan.html">Loan</a>
-                    <a href="blog.html">Column</a>
-                    <a href="faq.html">FAQ</a>
-                    <a href="about.html">About</a>
-                    <a href="recruit.html">Recruit</a>
+                    <a href="/properties.html">ご紹介の流れ</a>
+                    <a href="/area/fujisawa.html">エリア</a>
+                    <a href="/loan.html">ローン試算</a>
+                    <a href="/blog.html">コラム</a>
+                    <a href="/faq.html">よくある質問</a>
+                    <a href="/about.html">会社概要</a>
+                    <a href="/recruit.html">採用</a>
                     <div class="nav-dropdown" id="nav-consult">
                         <a href="#" class="nav-cta nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">ご相談 <span class="nav-caret">▾</span></a>
                         <div class="nav-dropdown-menu" role="menu">
-                            <a href="oheya.html" role="menuitem">
+                            <a href="/oheya.html" role="menuitem">
                                 <span class="nav-dd-title">賃貸・お部屋探し相談</span>
                                 <span class="nav-dd-desc">湘南エリアで賃貸物件をお探しの方</span>
                             </a>
-                            <a href="baibai.html" role="menuitem">
+                            <a href="/baibai.html" role="menuitem">
                                 <span class="nav-dd-title">購入・物件探し相談</span>
                                 <span class="nav-dd-desc">マンション・戸建・土地の購入をご検討の方</span>
                             </a>
-                            <a href="sell.html" role="menuitem">
+                            <a href="/sell.html" role="menuitem">
                                 <span class="nav-dd-title">売却査定・ご相談</span>
                                 <span class="nav-dd-desc">ご所有不動産の売却査定をご希望の方</span>
                             </a>
-                            <a href="contact.html" role="menuitem">
+                            <a href="/contact.html" role="menuitem">
                                 <span class="nav-dd-title">その他のお問い合わせ</span>
                                 <span class="nav-dd-desc">上記以外のご質問・ご相談</span>
                             </a>
                         </div>
                     </div>
                 </nav>
-                <button class="menu-toggle" id="menu-toggle" aria-label="menu">
+                <button class="menu-toggle" id="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-main">
                     <span></span><span></span><span></span>
                 </button>
             </div>
         `;
         const toggle = document.getElementById('menu-toggle');
         const nav = document.getElementById('nav-main');
-        toggle?.addEventListener('click', () => nav.classList.toggle('open'));
+        // スマホメニューの開閉（開いている間は ×ボタン・背景タップ・Esc・リンク選択で閉じる）
+        const setMenu = (open) => {
+            nav.classList.toggle('open', open);
+            toggle.classList.toggle('open', open);
+            document.body.classList.toggle('menu-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+        };
+        toggle?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setMenu(!nav.classList.contains('open'));
+        });
+        document.addEventListener('click', (e) => {
+            if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false);
+        });
+        nav.addEventListener('click', (e) => {
+            const a = e.target.closest('a');
+            if (a && !a.classList.contains('nav-dropdown-toggle')) setMenu(false);
+        });
 
         // ドロップダウン開閉
         const dd = document.getElementById('nav-consult');
@@ -123,30 +142,29 @@
                     <div>
                         <div class="footer-title">Services</div>
                         <ul class="footer-nav">
-                            <li><a href="properties.html?cat=residence">住宅売買</a></li>
-                            <li><a href="properties.html?cat=investment">投資物件</a></li>
-                            <li><a href="properties.html?cat=luxury">富裕層向け</a></li>
-                            <li><a href="properties.html?cat=commercial">法人・テナント</a></li>
-                            <li><a href="sell.html">売却査定</a></li>
+                            <li><a href="/baibai.html">購入のご相談</a></li>
+                            <li><a href="/oheya.html">賃貸のご相談</a></li>
+                            <li><a href="/properties.html">物件ご紹介の流れ</a></li>
+                            <li><a href="/sell.html">売却査定</a></li>
                         </ul>
                     </div>
                     <div>
                         <div class="footer-title">Information</div>
                         <ul class="footer-nav">
-                            <li><a href="loan.html">住宅ローンシミュレーター</a></li>
-                            <li><a href="blog.html">コラム</a></li>
-                            <li><a href="faq.html">よくあるご質問</a></li>
-                            <li><a href="area/fujisawa.html">藤沢市の不動産</a></li>
-                            <li><a href="area/chigasaki.html">茅ヶ崎市の不動産</a></li>
-                            <li><a href="area/kamakura.html">鎌倉市の不動産</a></li>
+                            <li><a href="/loan.html">住宅ローンシミュレーター</a></li>
+                            <li><a href="/blog.html">コラム</a></li>
+                            <li><a href="/faq.html">よくあるご質問</a></li>
+                            <li><a href="/area/fujisawa.html">藤沢市の不動産</a></li>
+                            <li><a href="/area/chigasaki.html">茅ヶ崎市の不動産</a></li>
+                            <li><a href="/area/kamakura.html">鎌倉市の不動産</a></li>
                         </ul>
                     </div>
                     <div>
                         <div class="footer-title">Company</div>
                         <ul class="footer-nav">
-                            <li><a href="about.html">会社概要</a></li>
-                            <li><a href="market.html">市場データ</a></li>
-                            <li><a href="contact.html">お問い合わせ</a></li>
+                            <li><a href="/about.html">会社概要</a></li>
+                            <li><a href="/market.html">データの読み方</a></li>
+                            <li><a href="/contact.html">お問い合わせ</a></li>
                         </ul>
                     </div>
                     <div>
@@ -160,9 +178,9 @@
                     </div>
                 </div>
                 <div class="footer-legal" style="border-top:1px solid rgba(255,255,255,0.08);margin-top:1.5rem;padding-top:1rem;text-align:center;">
-                    <a href="privacy.html" style="color:var(--gray-500);font-size:0.78rem;margin:0 12px;">プライバシーポリシー</a>
-                    <a href="terms.html" style="color:var(--gray-500);font-size:0.78rem;margin:0 12px;">利用規約</a>
-                    <a href="tokushoho.html" style="color:var(--gray-500);font-size:0.78rem;margin:0 12px;">特定商取引法に基づく表記</a>
+                    <a href="/privacy.html" style="color:var(--gray-500);font-size:0.78rem;margin:0 12px;">プライバシーポリシー</a>
+                    <a href="/terms.html" style="color:var(--gray-500);font-size:0.78rem;margin:0 12px;">利用規約</a>
+                    <a href="/tokushoho.html" style="color:var(--gray-500);font-size:0.78rem;margin:0 12px;">特定商取引法に基づく表記</a>
                 </div>
                 <div class="footer-bottom">
                     © ${year} ${SITE.name} (${SITE.nameFull}) — All Rights Reserved.
@@ -268,50 +286,6 @@
     }
 
     // ============================================
-    // Market data (from scraper results)
-    // ============================================
-    async function renderMarketStats() {
-        const target = document.getElementById('market-stats');
-        if (!target) return;
-        try {
-            const res = await fetch('properties.json');
-            const data = await res.json();
-            if (!Array.isArray(data) || !data.length) return;
-
-            const avgYield = data
-                .map(p => parseFloat(p['表面利回り(%)']))
-                .filter(y => !isNaN(y))
-                .reduce((a, b, _, arr) => a + b / arr.length, 0);
-
-            const prices = data.map(p => parseFloat(p['価格(万円)'])).filter(p => !isNaN(p));
-            const avgPrice = prices.reduce((a, b) => a + b, 0) / prices.length;
-            const minPrice = Math.min(...prices);
-            const sScore = data.filter(p => String(p['優先度']).startsWith('S')).length;
-
-            target.innerHTML = `
-                <div class="market-stat">
-                    <div class="market-stat-value">${data.length}</div>
-                    <div class="market-stat-label">本日の新着分析物件</div>
-                </div>
-                <div class="market-stat">
-                    <div class="market-stat-value">${avgYield.toFixed(1)}%</div>
-                    <div class="market-stat-label">平均表面利回り</div>
-                </div>
-                <div class="market-stat">
-                    <div class="market-stat-value">${minPrice.toLocaleString()}</div>
-                    <div class="market-stat-label">最低価格（万円）</div>
-                </div>
-                <div class="market-stat">
-                    <div class="market-stat-value">${sScore}</div>
-                    <div class="market-stat-label">S評価物件数</div>
-                </div>
-            `;
-        } catch (e) {
-            console.warn('市場データ読込失敗', e);
-        }
-    }
-
-    // ============================================
     // フローティングCTA（相談導線・全ページ共通）
     // oheya.html / baibai.html 自体には表示しない（フォーム本体ページなので重複させない）
     // ============================================
@@ -379,7 +353,6 @@
         injectFloatingCTA();
         initHeaderScroll();
         initHeroSlideshow();
-        renderMarketStats();
         initContactForm();
     });
 })();
