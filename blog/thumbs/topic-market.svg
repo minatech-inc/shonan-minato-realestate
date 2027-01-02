@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f3b4d"/><stop offset="1" stop-color="#3a6b7e"/></linearGradient></defs>
+  <rect width="800" height="540" fill="url(#g)"/>
+  <path d="M0 430 Q200 390 400 430 T800 430 V540 H0 Z" fill="#fff" opacity="0.06"/>
+  <path d="M0 470 Q200 430 400 470 T800 470 V540 H0 Z" fill="#fff" opacity="0.08"/>
+  <text x="400" y="235" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="8" fill="#c9a96a">MARKET</text>
+  <rect x="370" y="258" width="60" height="1.5" fill="#c9a96a"/>
+  <text x="400" y="330" text-anchor="middle" font-family="'Noto Serif JP', 'Yu Mincho', serif" font-size="56" fill="#ffffff">湘南の市況</text>
+</svg>
