@@ -1,3 +1,5 @@
+// http で開かれたら https へ移す（Cloudflare 側の設定が入るまでの保険）
+if(location.protocol==='http:'&&location.hostname==='realestate.minatech1210.com'){location.replace('https://'+location.host+location.pathname+location.search+location.hash);}
 /**
  * Shonan Minato REAL ESTATE - Main Script
  * - Shared header/footer injection
